@@ -1,0 +1,7 @@
+A v2.0.6 foi validada por testes automatizados e por execução dos testes a partir de uma cópia simulada da pasta local de trabalho.
+
+Fluxo A — nova planilha: o instalador usa `clasp create --type sheets --title <nome>`, identifica o ID retornado da nova planilha e o Script ID do projeto vinculado.
+Fluxo B — planilha existente: o instalador usa `clasp create --parentId <ID> --title 'Gestor de Rateio'` e exige a confirmação do ID exato em `Bound to document`.
+Em ambos os fluxos, os fontes são copiados automaticamente de 01-Aplicacao e a pasta local é criada em %LOCALAPPDATA%\GestorRateio\Projetos, sem solicitar escolha de diretório.
+
+Pendente: executar o BAT/PowerShell em Windows real, autenticar no Google, testar a criação de uma nova planilha, testar o vínculo a uma planilha existente, publicar com PUSH e confirmar a exibição do menu Gestor de Rateio.

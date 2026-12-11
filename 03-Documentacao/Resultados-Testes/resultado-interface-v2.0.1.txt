@@ -1,0 +1,32 @@
+===== testes-interface.py =====
+OK navegador: cadastro, campos condicionais, payload e ativação (mock)
+OK navegador: histórico, busca, filtro e ausência de erros JS (mock)
+===== testes-dashboard-interface.py =====
+OK navegador: carregamento, indicadores, evolução e filtro de competência
+OK navegador: atualização da guia e encaminhamento de atalho (mock)
+OK navegador: estado vazio, largura reduzida e ausência de erros JavaScript
+===== testes-admin-interface.py =====
+OK navegador: conexão, perfil e confirmação de logout
+OK navegador: QR, atualização e retomada explícita
+OK navegador: reinício e pausa
+OK navegador: busca legível, nome e limpeza de descrição
+OK navegador: conversão local da imagem
+OK navegador: convite e revogação
+OK navegador: largura reduzida sem erros JavaScript
+===== testes-participantes-interface.py =====
+OK navegador: indicadores, lista e controles iniciais
+OK navegador: pesquisa e validação
+OK navegador: confirmação de convite
+OK navegador: inclusão e atualização
+OK navegador: remoção e proteção do administrador
+OK navegador: largura reduzida e sem erros JavaScript
+===== testes-mensagens-grupo-interface.py =====
+OK navegador: modelo salvo carregado, editável e prévia sem envio
+OK navegador: edição pontual não altera o modelo salvo
+OK navegador: enquete livre com pergunta e opções personalizadas
+OK navegador: busca, seleção e bloqueio de identidade não confirmada
+OK navegador: prévia e confirmação de menções selecionadas
+OK navegador: largura reduzida e sem erros JavaScript
+===== testes-modelos-enquetes-interface.py =====
+OK navegador: edição persistente do modelo salvo
+OK navegador: criação de modelo e responsividade

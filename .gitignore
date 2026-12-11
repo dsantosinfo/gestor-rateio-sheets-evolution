@@ -1,0 +1,45 @@
+# Credenciais e vínculo local do Google Apps Script
+**/.clasp.json
+**/.clasprc.json
+**/appsscript.json
+**/.gestor-rateio-installation.json
+
+# Backups e dados locais
+**/*-backup-local-*/
+**/GestorRateio/Projetos/
+*.log
+*.tmp
+*.bak
+
+# Segredos e variáveis locais
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+tokens/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Saídas locais / pacotes gerados
+/dist/
+/build/
+*.zip
+
+# Sistemas operacionais e editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

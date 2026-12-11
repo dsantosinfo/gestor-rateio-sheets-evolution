@@ -1,0 +1,7 @@
+Validação de regressão de interface — Gestor de Rateio v2.0.4
+
+Não houve alterações nos arquivos HTML ou nos fluxos visuais da aplicação nesta versão. Os 26 testes de interface aprovados na v2.0.3 permanecem como referência de regressão.
+
+Escopo desta correção: instalador PowerShell para Windows PowerShell 5.1 (codificação UTF-8 com BOM e atualização segura do PATH).
+
+A execução do instalador em Windows real ainda é necessária para homologar o fluxo de instalação/publicação.

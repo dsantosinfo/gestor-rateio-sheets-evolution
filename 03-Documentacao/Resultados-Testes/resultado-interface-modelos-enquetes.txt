@@ -1,0 +1,2 @@
+OK navegador: edição persistente do modelo salvo
+OK navegador: criação de modelo e responsividade

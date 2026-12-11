@@ -1,0 +1,23 @@
+name: Testes automatizados
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  testes-node:
+    name: Suíte Node.js
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Executar testes
+        working-directory: 01-Aplicacao
+        run: node testes.js

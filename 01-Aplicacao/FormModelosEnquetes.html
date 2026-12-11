@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><head><base target="_top"><!-- GR_COMPONENTES -->
+<style>
+.rowline{display:flex;align-items:center;gap:8px;font-weight:500}.rowline input{flex:0 0 16px}.hint{background:#edf4f1;border-radius:7px;padding:10px;margin:12px 0}.muted{color:#52645e;font-size:12px}
+</style></head><body>
+<h2>Modelos de enquetes</h2>
+<p>Cadastre modelos reutilizáveis para as enquetes do grupo. O modelo de renovação é criado na instalação e pode ser alterado ou desativado. Também é possível criar modelos para outros assuntos.</p>
+<label for="selecao">Modelo cadastrado</label><select id="selecao" onchange="selecionar()"></select>
+<form id="form">
+  <div class="grid"><div><label for="id">ID do modelo</label><input id="id" required pattern="[A-Za-z0-9_-]{2,30}" maxlength="30" placeholder="Ex.: RENOVACAO"></div><div><label for="nome">Nome para identificação</label><input id="nome" required maxlength="80" placeholder="Ex.: Renovação da assinatura"></div></div>
+  <label for="pergunta">Pergunta</label><textarea id="pergunta" required maxlength="255" rows="3" placeholder="Digite a pergunta da enquete..."></textarea>
+  <label for="opcoes">Opções de resposta (uma por linha)</label><textarea id="opcoes" required rows="6" placeholder="Sim
+Não
+Ainda não decidi"></textarea>
+  <div class="grid"><div><label for="limite">Máximo de escolhas por participante</label><input id="limite" type="number" min="1" max="12" step="1" value="1" required></div><div class="hint"><label class="rowline"><input id="ativo" type="checkbox" checked>Modelo disponível na Central de Mensagens</label><small>Modelos inativos não aparecem para envio. Os registros existentes não são excluídos.</small></div></div>
+  <div class="hint"><strong>Importante:</strong> ao selecionar um modelo na Central de Mensagens, a pergunta e as opções serão copiadas para o formulário de envio e poderão ser ajustadas somente naquela enquete. Essas alterações pontuais não modificam o modelo salvo.</div>
+  <div class="actions"><button type="submit">Salvar modelo</button><button type="button" class="secondary" onclick="novo()">Novo modelo</button><button type="button" class="secondary" onclick="closeForm()">Fechar</button></div>
+</form>
+<div id="status" class="status" role="status"></div>
+<script>
+let items=[];
+function load(msg,preferido=''){call('listarModelosEnquetes',[],r=>{items=r;$('selecao').replaceChildren();opt($('selecao'),'','Novo modelo');r.forEach(x=>opt($('selecao'),x.id,x.nome+' ('+x.id+')'+(x.ativo?'':' — inativo')));if(preferido&&items.some(x=>x.id===preferido))put('selecao',preferido);else put('selecao',items.length?items[0].id:'');selecionar();status(msg||'');});}
+function novo(){put('selecao','');selecionar();}
+function selecionar(){const id=val('selecao'),x=items.find(m=>m.id===id);put('id',x?x.id:'');put('nome',x?x.nome:'');put('pergunta',x?x.pergunta:'');put('opcoes',x?x.opcoes.join('\n'):'');put('limite',x?x.limite:1);$('ativo').checked=x?x.ativo:true;$('id').readOnly=!!x;}
+$('form').onsubmit=e=>{e.preventDefault();const d={id:val('id'),nome:val('nome'),pergunta:val('pergunta'),opcoes:val('opcoes'),limite:Number(val('limite')),ativo:check('ativo'),editar:!!val('selecao')};call('salvarModeloEnquete',[d],msg=>load(msg,d.id.toUpperCase()));};
+load();
+</script></body></html>

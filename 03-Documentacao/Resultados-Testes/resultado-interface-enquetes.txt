@@ -1,0 +1,6 @@
+OK navegador: modelo salvo carregado, editável e prévia sem envio
+OK navegador: edição pontual não altera o modelo salvo
+OK navegador: enquete livre com pergunta e opções personalizadas
+OK navegador: busca, seleção e bloqueio de identidade não confirmada
+OK navegador: prévia e confirmação de menções selecionadas
+OK navegador: largura reduzida e sem erros JavaScript

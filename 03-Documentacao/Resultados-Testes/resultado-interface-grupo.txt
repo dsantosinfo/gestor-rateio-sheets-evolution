@@ -1,0 +1,5 @@
+OK navegador: formulário de enquete e prévia sem envio
+OK navegador: alteração invalida prévia e confirmação envia payload
+OK navegador: busca, seleção e bloqueio de identidade não confirmada
+OK navegador: prévia e confirmação de menções selecionadas
+OK navegador: largura reduzida e sem erros JavaScript

@@ -1,0 +1,11 @@
+Testes de interface do Gestor de Rateio v2.0.3
+Ambiente: Chromium com mocks locais; não acessa Google Sheets ou Evolution API reais.
+
+Administração WhatsApp: 7 verificações aprovadas.
+Dashboard: 3 verificações aprovadas.
+Agendamentos e execuções: 2 verificações aprovadas.
+Mensagens de grupo, enquetes e menções: 6 verificações aprovadas.
+Modelos de enquetes: 2 verificações aprovadas.
+Gestão de participantes: 6 verificações aprovadas.
+
+Total: 26 verificações aprovadas.

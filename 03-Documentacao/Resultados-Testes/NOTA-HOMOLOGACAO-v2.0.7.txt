@@ -1,0 +1,9 @@
+Gestor de Rateio v2.0.7 — nota de homologação
+
+Validação automatizada: 274/274 testes aprovados.
+
+Alteração: a opção 3 (planilha existente) passa a exigir a confirmação literal SALVO, depois que o usuário abrir a planilha e, se necessário, renomeá-la e aguardar o salvamento no Google Drive. Se o CLASP retornar Requested entity was not found, o instalador mostra a orientação de recuperação e não executa clasp push.
+
+Preservado: a opção 2 (criar nova planilha) mantém o comando clasp create --type sheets; a opção 3 mantém clasp create --parentId <ID>. A origem dos fontes continua sendo 01-Aplicacao e o diretório local é criado automaticamente.
+
+Pendente de homologação desta revisão: executar o BAT/PowerShell v2.0.7 em Windows real e confirmar a nova etapa SALVO em uma planilha existente. O usuário já homologou a instalação em planilha existente na v2.0.6 após renomear e salvar a planilha.

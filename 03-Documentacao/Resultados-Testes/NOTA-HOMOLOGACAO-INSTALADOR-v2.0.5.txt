@@ -1,0 +1,4 @@
+A correção do comando CLASP foi verificada por testes automatizados e inspeção do código.
+Comando esperado: clasp create --parentId <ID_DA_PLANILHA> --title 'Gestor de Rateio'
+O instalador exige que a saída confirme a URL exata da planilha informada e interrompe antes do push se isso não ocorrer.
+A execução real em Windows, autenticação Google e confirmação do menu na planilha continuam pendentes de homologação pelo usuário.

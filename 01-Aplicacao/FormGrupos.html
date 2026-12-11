@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR"><head><base target="_top"><!-- GR_COMPONENTES -->
+<style>
+.results{max-height:250px;overflow:auto;border:1px solid #dce7e2;border-radius:7px;background:#fff}
+.entry{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #e3ebe7;min-width:0;color:#18342e}
+.entry:last-child{border-bottom:0}
+.entry:has(input:checked){background:#e9f5ef;box-shadow:inset 3px 0 #21584d}
+.entry label{margin:0;display:flex;align-items:center;gap:10px;flex:1 1 0;min-width:0;font-weight:normal;cursor:pointer}
+.entry input[type=radio],.entry input[type=checkbox]{width:16px;height:16px;flex:0 0 16px;margin:0;padding:0}
+.entry .entryText{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.entry .entryName{display:block;font-size:15px;font-weight:600;line-height:1.4;color:#18342e;overflow-wrap:anywhere}
+.entry .entryId{display:block;font-size:12px;line-height:1.4;color:#52645e;margin-top:3px;overflow-wrap:anywhere}
+.entry .tag{flex:0 1 auto;max-width:36%;font-size:12px;line-height:1.4;color:#40584e;text-align:right;overflow-wrap:anywhere}
+.entry:has(input:disabled) label{cursor:default}
+.muted{font-size:12px;color:#52645e;overflow-wrap:anywhere}
+.titleRow{display:flex;justify-content:space-between;align-items:center;gap:12px}.titleRow h3{margin:0;font-size:15px}
+@media(max-width:480px){.entry{gap:8px;padding:10px}.entry .tag{max-width:30%}.entry .entryName{font-size:14px}.titleRow{flex-wrap:wrap}}
+</style>
+</head><body>
+<h2>Grupos do WhatsApp</h2><p>Consulte os grupos da instância configurada, selecione o grupo padrão e importe apenas os participantes desejados.</p>
+<div class="panel"><div class="titleRow"><h3>1. Localizar grupo</h3><button type="button" class="secondary" onclick="buscar()">Atualizar grupos</button></div>
+<label for="busca">Pesquisar por nome ou identificador</label><input id="busca" type="search" placeholder="Digite o nome do grupo" oninput="renderGrupos()">
+<p id="grupoPadrao" class="muted"></p><div id="grupos" class="results" aria-label="Grupos disponíveis"></div>
+<div class="actions"><button id="usar" onclick="usarGrupo()" disabled>Definir grupo padrão</button><button id="listar" class="secondary" onclick="listarMembros()" disabled>Listar integrantes</button><button class="secondary" onclick="call('abrirAdministracaoGrupos',[],()=>{})">Editar grupos / convites</button><button class="secondary" onclick="call('abrirParticipantes',[],()=>{})">Conferir participantes</button></div></div>
+<div class="panel"><div class="titleRow"><h3>2. Integrantes do grupo</h3><span id="contagem" class="muted"></span></div><p id="grupoMembros" class="muted">Selecione um grupo e liste seus integrantes.</p>
+<label for="filtroMembros">Pesquisar integrante</label><input id="filtroMembros" type="search" placeholder="Nome, telefone ou identificador" oninput="renderMembros()">
+<div class="actions"><button type="button" class="secondary" id="todos" onclick="marcarVisiveis(true)" disabled>Marcar elegíveis visíveis</button><button type="button" class="secondary" id="nenhum" onclick="marcarVisiveis(false)" disabled>Desmarcar visíveis</button></div>
+<div id="membros" class="results" aria-label="Integrantes disponíveis" style="margin-top:10px"></div>
+<div class="checks"><label><input type="checkbox" id="rateio" onchange="ajustarFlags()">Incluir no rateio</label><label><input type="checkbox" id="cobrar" disabled>Habilitar cobrança</label></div>
+<small>Novos contatos são cadastrados como ativos. Rateio e cobrança ficam desmarcados por padrão. Contatos existentes não são alterados. Integrantes sem telefone brasileiro confirmado não são importados.</small>
+<div class="actions"><button id="importar" onclick="importar()" disabled>Importar selecionados (0)</button><button class="secondary" onclick="closeForm()">Fechar</button></div></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<script>
+let grupos=[],padrao='',selecionado='',grupoCarregado='',membros=[],marcados=new Set();
+const normal=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;}
+function buscaOk(q,...campos){return campos.some(x=>normal(x).includes(normal(q)));}
+function elegivel(p){return !!p.telefone&&!p.jaCadastrado;}
+function visiveis(){return membros.filter(p=>buscaOk(val('filtroMembros'),p.nome,p.telefone,p.id));}
+function ajustarFlags(){if(!check('rateio'))$('cobrar').checked=false;$('cobrar').disabled=!check('rateio');}
+function botoes(){ $('usar').disabled=!selecionado;$('listar').disabled=!selecionado;const v=visiveis().some(elegivel);$('todos').disabled=!v;$('nenhum').disabled=!v;$('importar').disabled=!grupoCarregado||!marcados.size;$('importar').textContent='Importar selecionados ('+marcados.size+')';$('contagem').textContent=membros.length+' integrante(s) • '+marcados.size+' selecionado(s)';ajustarFlags();}
+function limparMembros(){grupoCarregado='';membros=[];marcados.clear();$('grupoMembros').textContent='Selecione um grupo e liste seus integrantes.';renderMembros();}
+function renderGrupos(){const root=$('grupos');root.replaceChildren();$('grupoPadrao').textContent='Grupo padrão: '+(grupos.find(g=>g.id===padrao)?.nome||padrao||'Não definido');const lista=grupos.filter(g=>buscaOk(val('busca'),g.nome,g.id));for(const g of lista){const row=el('div','entry'),l=el('label'),r=el('input');r.type='radio';r.name='grupo';r.checked=g.id===selecionado;r.onchange=()=>{if(selecionado!==g.id){selecionado=g.id;limparMembros();}botoes();};const s=el('span','entryText');s.append(el('span','entryName',g.nome),el('small','entryId',g.id));l.append(r,s);row.append(l,el('span','tag',g.total===null?'—':g.total+' integrante(s)'+(g.id===padrao?' • padrão':'')));root.append(row);}if(!lista.length)root.append(el('p','entry','Nenhum grupo encontrado.'));botoes();}
+function renderMembros(){const root=$('membros');root.replaceChildren();const lista=visiveis();for(const p of lista){const row=el('div','entry'),l=el('label'),c=el('input');c.type='checkbox';c.checked=marcados.has(p.id);c.disabled=!elegivel(p);c.onchange=()=>{if(c.checked)marcados.add(p.id);else marcados.delete(p.id);botoes();};const s=el('span','entryText');s.append(el('span','entryName',p.nome||p.telefone||'Nome não disponível'),el('small','entryId',p.telefone||p.id));l.append(c,s);row.append(l,el('span','tag',p.jaCadastrado?'Já cadastrado':!p.telefone?'Sem telefone':p.admin?'Administrador':'Disponível'));root.append(row);}if(!lista.length)root.append(el('p','entry','Nenhum integrante exibido.'));botoes();}
+function marcarVisiveis(flag){for(const p of visiveis())if(elegivel(p)){if(flag)marcados.add(p.id);else marcados.delete(p.id);}renderMembros();}
+function buscar(){call('buscarGruposEvolution',[],r=>{grupos=r.grupos;padrao=r.padrao;selecionado=grupos.some(g=>g.id===padrao)?padrao:'';limparMembros();renderGrupos();status(grupos.length+' grupo(s) localizado(s).');});}
+function usarGrupo(){const g=grupos.find(x=>x.id===selecionado);if(!g||!confirm('Definir '+g.nome+' como grupo padrão?'))return;call('selecionarGrupoEvolution',[g.id],r=>{padrao=r.id;renderGrupos();status('Grupo padrão atualizado: '+r.nome);});}
+function listarMembros(){const id=selecionado;limparMembros();call('listarIntegrantesEvolution',[id],r=>{grupoCarregado=r.grupo.id;membros=r.membros;marcados.clear();$('grupoMembros').textContent=r.grupo.nome;renderMembros();status(membros.length+' integrante(s) consultado(s).');});}
+function importar(){const id=grupoCarregado,ids=[...marcados],flags={rateio:check('rateio'),cobrar:check('cobrar')};if(!ids.length||!confirm('Importar '+ids.length+' integrante(s)? '+(flags.rateio?'Participarão dos próximos rateios.':'Não participarão do rateio até serem habilitados.')))return;call('importarIntegrantesEvolution',[id,ids,flags],r=>{marcados.clear();limparMembros();status(r.importados+' importado(s), '+r.ignorados+' ignorado(s). Liste os integrantes novamente para atualizar.');});}
+renderGrupos();renderMembros();buscar();
+</script></body></html>

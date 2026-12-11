@@ -1,0 +1,278 @@
+Validação automatizada — Gestor de Rateio v2.0.6
+Ambiente: Node.js 22.16.0
+Execução: arquivos copiados de 01-Aplicacao para uma pasta local simulada, como faz o instalador.
+Escopo: regressão funcional, instalador, modos de criação, seleção automática de diretórios e portabilidade.
+Resultado: 271/271 testes aprovados.
+
+OK 6 cotas iguais
+OK arredondamento exato
+OK soma exata em 4950 cenários
+OK sem participantes
+OK cota inferior a centavo
+OK zero total
+OK saldo parcial
+OK saldo quitado
+OK pagamento excedente
+OK valor com três casas
+OK valor negativo
+OK valor vazio opcional
+OK competência válida
+OK competência inválida
+OK telefone local DDD 55
+OK telefone com DDI
+OK telefone inválido
+OK resumo consolidado
+OK formulário aceita vírgula decimal
+OK formulário aceita ponto decimal
+OK formulário rejeita texto monetário
+OK formulário rejeita três casas
+OK formulário rejeita vazio obrigatório
+OK formulário aceita vazio opcional
+OK texto não vira fórmula
+OK bloqueia total zero
+OK instalador não depende de interface gráfica
+OK erro original preservado sem interface
+OK erro original preservado com interface
+OK contexto sem planilha retorna orientação antes do lock
+OK montagem HTML: FormRateio
+OK montagem HTML: FormContatos
+OK montagem HTML: FormPagamentos
+OK montagem HTML: FormConfiguracoes
+OK montagem HTML: FormModelos
+OK montagem HTML: FormModelosEnquetes
+OK montagem HTML: FormGrupos
+OK montagem HTML: FormMensagens
+OK montagem HTML: FormAgendamentos
+OK montagem HTML: FormExecucoes
+OK montagem HTML: FormDashboard
+OK montagem HTML: FormConexaoWhatsApp
+OK montagem HTML: FormAdministracaoGrupos
+OK montagem HTML: FormParticipantes
+OK diagnóstico dos quatorze formulários sem UI
+OK rejeita código GS no componente compartilhado
+OK rejeita código GS no formulário individual
+OK identifica componente ausente
+OK identifica formulário com marcador ausente
+OK diagnóstico não aprova HTML rejeitado pelo serviço
+OK grupo JID válido
+OK grupo JID inválido
+OK grupos filtrados e ordenados
+OK resposta encapsulada de grupos
+OK resposta inesperada não vira lista vazia
+OK telefone JID brasileiro
+OK telefone com dispositivo
+OK LID não é telefone
+OK LID com número explícito
+OK telefone estrangeiro não é convertido
+OK membro sem nome preservado
+OK importação seletiva e duplicados
+OK cobrança exige rateio na importação
+OK opções explícitas de rateio e cobrança
+OK importação sem seleção rejeitada
+OK transporte GET usa chave e codifica parâmetros
+OK HTTP 401 não expõe chave nem corpo
+OK HTTP 500 informa falha do servidor
+OK não JSON rejeitado
+OK CSS compartilhado não expande radios
+OK listas possuem controle compacto e nomes flexíveis
+OK variáveis substituídas sem perder formatação
+OK variável desconhecida bloqueia prévia
+OK PIX vazio bloqueia prévia
+OK mensagem vazia ou longa rejeitada
+OK somente saldo pendente e cobrança habilitada
+OK grupo sem variável individual e faixa de centavos
+OK POST individual usa payload correto
+OK POST grupo preserva JID
+OK 401 definitivo sem divulgar corpo
+OK 500 e timeout nunca repetem POST
+OK 2xx sem ID não confirma mensagem
+OK chave aceita impede duplicidade; falha permite revisão
+OK incerto bloqueia inclusive no dia seguinte
+OK alteração de texto depois de envio bloqueia etapa
+OK registro em processamento bloqueia tentativa
+OK prévia alterada impede qualquer POST
+OK falha parcial interrompe sequência
+OK retomada não repete primeira etapa
+OK repetição de sequência completa não envia
+OK incerto anterior impede toda sequência
+OK mensal 31 ajusta para último dia sem mudar âncora
+OK anual 29/02 usa 28/02 em ano comum
+OK semanal usa dia da data inicial
+OK diário respeita data inicial
+OK único somente na data
+OK rejeita data impossível e hora inválida
+OK deslocamento cruza mês e ano
+OK relativo seleciona competência real e exclui encerrada
+OK competência fixa e automática
+OK próximo dia ignora ocorrência registrada
+OK corte de ativação impede cobrança retroativa
+OK próxima exibe ocorrência vencida no dia que ainda não entrou na fila
+OK inativo sem próxima execução
+OK ocorrências por competência têm IDs distintos
+OK motor não cria execução antes do horário
+OK ocorrência persistida antes do envio e retomada em lotes
+OK mesma ocorrência não é recriada
+OK pagamento ou inativação após enfileiramento impede cobrança
+OK incerto interrompe fila e não dispara destinatário seguinte
+OK falha conclusiva também exige intervenção manual
+OK execução interrompida não repete POST
+OK fila de ontem expira sem enviar
+OK cancelamento preserva a ocorrência e não envia
+OK mudança de instância bloqueia envio
+OK único desabilita depois de concluído
+OK sem pendentes registra ocorrência sem POST
+OK disparo manual aceito no mesmo dia não duplica disparo automático
+OK ativação cria um único acionador e guarda planilha
+OK acionador alheio e chamada manual são inertes
+OK desativação invalida acionador antigo e preserva cadastro
+OK instalador não ativa motor ou faz POST
+OK grupo livre usa destino vinculado
+OK alteração do grupo padrão bloqueia fila
+OK validar cadastro rejeita vencimento com texto livre
+OK cadastro de grupo livre fixa JID e identidade da API
+OK cadastro individual fixa contato e telefone
+OK acionador abre planilha registrada e não depende de UI
+OK dashboard usa competência atual e cotas consolidadas
+OK saldo parcial e lista ordenada sem quitados
+OK vencido só depois da data de vencimento e com saldo
+OK filtro por competência anterior sem alterar o rascunho
+OK 12 meses, lacuna não confundida com zero
+OK indicadores por etapa e competência, sem mensagens livres
+OK agenda global calcula próxima data mesmo desligada sem disparar
+OK competência desconhecida é recusada
+OK sem dados consolidados não exibe recebimento zero fictício
+OK divergência financeira bloqueia painel
+OK competência duplicada bloqueia painel
+OK pagamentos órfãos bloqueiam painel
+OK guia usa valores e protege texto de fórmulas
+OK guia não sobrepõe pendentes e agendamentos
+OK guia alheia com conteúdo é preservada e instalação bloqueada
+OK atalhos desconhecidos não executam funções arbitrárias
+OK dashboard não envia mensagens, altera gatilhos ou registra pagamentos
+OK admin fetchInstances sem sufixo e filtrado por nome
+OK rota destrutiva delete e rotas arbitrárias bloqueadas
+OK logout usa DELETE logout e nunca delete da instância
+OK logout sem confirmação ou token atualizado não executa
+OK restart usa POST atual e pausa persistente mesmo em falha
+OK perfil usa exclusivamente instância configurada e não retorna token
+OK LID não vira número e foto insegura não é retornada
+OK QR aceita base64 PNG e não usa serviço externo
+OK QR textual gera matriz local binária com zona de silêncio no cliente
+OK não solicita QR se já conectado
+OK QR não aceita HTML ou URLs
+OK monitor pausa se desconectado, persiste após reconexão
+OK monitor falha fechado se API indisponível
+OK retomada desconectada não limpa pausa nem fila
+OK retomada conecta, descarta fila, atualiza corte e não cria motor
+OK motor manual bloqueia POST e histórico se conexão fechada
+OK motor automático respeita pausa mesmo após conexão voltar
+OK motor manual conectado envia normalmente
+OK cada etapa revalida conexão e bloqueia etapa seguinte
+OK detalhe do grupo exige correspondência exata do JID
+OK nome do grupo POST com query correta e atualiza nome padrão após confirmação
+OK nome alterado fora da aplicação impede POST
+OK descrição pode ser limpa e payload não mistura nome
+OK foto usa base64 JPEG e bloqueia URL ou formato arbitrário
+OK convite GET só retorna domínio WhatsApp e código válido
+OK revogação confirma novo convite, não registra seu conteúdo
+OK convite sem troca confirmada não declara sucesso
+OK revogação sem convite confirmado bloqueia mutação
+OK HTTP ou erro lógico não expõe resposta nem credencial
+OK guia de auditoria separada e sem operações destrutivas
+OK restart aceita PUT legado apenas após rejeição explícita de método
+OK restart não repete em HTTP 500 ou instância não encontrada
+OK validação de número usa POST e retorna somente número confirmado
+OK número não registrado retorna falso sem envio
+OK retorno ambíguo, LID ou número diferente não é aceito
+OK sincronização distingue membro sem cadastro, ativo no rateio e ausência
+OK LID impede classificar contato sem correspondência como ausente confirmado
+OK comparação de grupo consulta somente o grupo padrão
+OK adicionar integrante valida número e confirma presença após POST
+OK adicionar membro existente bloqueia POST
+OK adicionar número inexistente bloqueia alteração
+OK alteração sem confirmação ou com grupo alterado não faz requisição
+OK remover integrante confirma perfil e ausência após POST
+OK remover administrador bloqueado antes da alteração
+OK remover própria conta ou perfil indisponível bloqueado
+OK resultado de inclusão não confirmado é auditado sem repetir POST
+OK convite usa link oficial e envio individual sem gravar código na auditoria
+OK convite duplicado ou incerto anterior bloqueia envio
+OK WhatsApp desconectado impede ações administrativas
+OK auditoria bloqueia convite aceito no dia, mas não em dias posteriores
+OK auditoria bloqueia convite incerto antigo e diferencia alvos
+OK modelo de enquete normaliza opções e aceita ativo
+OK modelo de enquete valida ID, nome, pergunta e limites
+OK modelo de enquete pode ser desativado sem excluir o registro
+OK instalador cria guia e modelo de renovação somente quando a guia está vazia
+OK modelos de enquete podem ser criados, listados e editados sem duplicar IDs
+OK modelos de enquete com IDs duplicados bloqueiam a consulta
+OK enquete valida pergunta, opções e máximo de escolhas
+OK enquete recusa pergunta vazia e extensa
+OK enquete recusa opções vazias, duplicadas e quantidade inválida
+OK enquete recusa limite inválido ou fracionário
+OK prévia da enquete livre consulta grupo sem POST de mensagem
+OK modelo salvo carrega como base editável e registra sua identificação
+OK modelo inexistente ou inativo bloqueia a prévia
+OK texto livre não exige modelo e origem inválida é recusada
+OK grupo padrão alterado bloqueia ambas as modalidades
+OK menções identificam números únicos e bloqueiam LID não confirmado
+OK consulta dos integrantes para menção verifica conexão e grupo
+OK menção real inclui somente números selecionados, não todos
+OK integrante saiu do grupo ou identidade é ambígua: bloqueia prévia
+OK menções repetidas ou vazias são rejeitadas
+OK assinatura muda quando pergunta ou destinatários mudam
+OK motor envia enquete com endpoint e payload exatos, registra e deduplica
+OK motor envia menção usando sendText com mentioned
+OK timeout em enquete bloqueia repetição inclusive no dia seguinte
+OK resposta 2xx sem ID ou com grupo divergente não confirma envio
+OK WhatsApp desconectado impede enquete antes de registrar ou enviar
+OK versão documental e instalador 2.0.6
+OK resumo de diagnóstico prioriza erros
+OK resumo de diagnóstico sinaliza atenção
+OK resumo de diagnóstico limpo
+OK integridade financeira aceita competência consistente
+OK integridade financeira rejeita competência sem participantes
+OK integridade financeira identifica competência duplicada
+OK integridade financeira identifica pagamento órfão
+OK integridade financeira identifica linha sem competência preenchida
+OK nome do backup inclui versão e identificação temporal
+OK backup copia todas as guias e preserva locale e fuso
+OK backup parcial recebe identificação INCOMPLETO
+OK diagnóstico não contém chamadas de envio ou mutação
+OK backup não depende de DriveApp nem apaga origem
+OK backup reordena guias pela API Spreadsheet e não usa Sheet.setIndex
+OK menu expõe backup e diagnóstico completos
+OK diagnóstico completo percorre estrutura válida sem alterar a planilha
+OK manual do usuário cobre as áreas operacionais
+OK guia de instalação documenta instalação e atualização
+OK BAT chama o instalador PowerShell sem exigir alteração permanente de política
+OK PowerShell exige Node.js 20 ou superior
+OK PowerShell usa concatenação segura para atualizar PATH
+OK PowerShell está salvo em UTF-8 com BOM para Windows PowerShell 5.1
+OK PowerShell oferece instalação opcional do Node.js via winget
+OK PowerShell oferece instalação global do CLASP
+OK PowerShell verifica autenticação CLASP
+OK PowerShell preserva manifesto e vínculo em atualização
+OK PowerShell executa testes antes de publicar
+OK PowerShell exige confirmação literal PUSH antes de publicar
+OK PowerShell preserva criação de nova planilha com Apps Script vinculado
+OK PowerShell mantém instalação em planilha existente como opção separada
+OK PowerShell não confunde criação de nova planilha com vínculo a planilha existente
+OK PowerShell gera pasta local automaticamente sem solicitar diretório na nova instalação
+OK PowerShell mantém origem dos fontes relativa ao pacote extraído
+OK PowerShell direciona menu para criar planilha, usar existente e atualizar
+OK PowerShell bloqueia duplicação local quando a planilha já tem instalação concluída
+OK PowerShell impede duplicar projeto quando há tentativa CLASP incompleta
+OK PowerShell registra instalação concluída somente após push
+OK PowerShell não executa instalador da estrutura automaticamente
+OK README aponta para os dois documentos principais
+OK claspignore mantém apenas GS, HTML e manifesto na publicação
+OK instalador lê os arquivos-fonte exclusivamente de 01-Aplicacao
+OK instalador descobre a origem pela localização do próprio script
+OK destino padrão usa pasta local do usuário e não a pasta do pacote
+OK instalador impede que a origem ou uma pasta que a contém seja usada como destino
+OK instalador não solicita escolha de pasta na instalação nova
+OK BAT chama PowerShell usando caminho relativo à própria localização
+OK pacote distribuído não contém caminhos pessoais do ambiente de desenvolvimento
+OK pacote possui as três áreas organizadas
+271 testes aprovados.

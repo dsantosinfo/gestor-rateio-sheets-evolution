@@ -1,0 +1,6 @@
+OK navegador: indicadores, lista e controles iniciais
+OK navegador: pesquisa e validação
+OK navegador: confirmação de convite
+OK navegador: inclusão e atualização
+OK navegador: remoção e proteção do administrador
+OK navegador: largura reduzida e sem erros JavaScript
